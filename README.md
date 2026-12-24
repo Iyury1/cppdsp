@@ -2,6 +2,31 @@
 
 A signal processing library written in C++20.
 
+
+## Build
+
+### Requirements
+
+- CMake >= 3.23
+- C++20 compiler
+- An internet connection for FetchContent to download GoogleTest
+
+```sh
+cmake -S . -B build
+cmake --build build
+```
+
+To run test cases, use:
+```sh
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+To prevent building the test cases, use:
+```sh
+cmake -S . -B build -DBUILD_TESTING=OFF
+```
+
+
 ## Acknowledgements
 
 The library is validated using test cases based on problem sets from Alan V. Oppenheim's MIT OpenCourseWare courses:

@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.23)
+
+project(cppdsp)
+
+add_library(cppdsp)
+add_library(cppdsp::cppdsp ALIAS cppdsp)
+
+target_compile_features(cppdsp PUBLIC cxx_std_20)
+# Turning off CXX_EXTENSIONS helps keep the
+# library portable to different C++20 compilers
+set_target_properties(cppdsp PROPERTIES CXX_EXTENSIONS OFF)
+
+target_sources(cppdsp
+    PRIVATE
+        src/convolution.cpp
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS include
+        FILES include/cppdsp/convolution.hpp
+)
+
+if(PROJECT_IS_TOP_LEVEL)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_subdirectory(tests)
+    endif()
+endif()
+
+
