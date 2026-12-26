@@ -4,7 +4,6 @@
 
 namespace cppdsp {
 
-    std::vector<double> convolve(const std::vector<double>& x,
-                                 const std::vector<double>& h);
+    std::vector<double> convolve(const std::vector<double>& x, const std::vector<double>& h);
 
 }
