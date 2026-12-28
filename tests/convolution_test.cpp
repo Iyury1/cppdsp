@@ -5,10 +5,9 @@
 
 TEST(ConvolutionTest, BasicConvolution) {
     const std::vector<double> expected{1, 3, 5, 3};
-    EXPECT_EQ(cppdsp::convolve({1, 2, 3}, {1, 1}), expected);
-}
-
-TEST(ConvolutionTest, EmptyInputEmptyOutput) {
-    EXPECT_TRUE(cppdsp::convolve({1, 2, 3}, {}).empty());
-    EXPECT_TRUE(cppdsp::convolve({}, {1, 1}).empty());
+    const std::vector<double> x{1, 2, 3};
+    const std::vector<double> h{1, 1};
+    std::vector<double> y(expected.size(), -1.0);
+    cppdsp::convolve(x, h, y);
+    EXPECT_EQ(y, expected);
 }

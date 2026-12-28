@@ -2,6 +2,7 @@
 
 A signal processing library written in C++20.
 
+Core functions do not allocate memory. The caller provides the output buffer.
 
 ## Build
 

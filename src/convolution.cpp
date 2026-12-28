@@ -1,16 +1,19 @@
 #include <cppdsp/convolution.hpp>
 
-namespace cppdsp {
-    std::vector<double> convolve(const std::vector<double>& x, const std::vector<double>& h) {
-        if (x.empty() || h.empty())
-            return {};
+#include <algorithm>
+#include <cassert>
+#include <cstddef>
+#include <span>
 
-        std::vector<double> y(x.size() + h.size() - 1, 0.0);
-        for (size_t n = 0; n < h.size(); ++n) {
-            for (size_t k = 0; k < x.size(); ++k) {
-                y[n + k] += x[k] * h[n];
+namespace cppdsp {
+    void convolve(std::span<const double> x, std::span<const double> h, std::span<double> y) {
+        assert(!x.empty() && !h.empty() && y.size() == x.size() + h.size() - 1);
+        std::ranges::fill(y, 0.0);
+        for (std::size_t n = 0; n < h.size(); ++n) {
+            const double hn = h[n];
+            for (std::size_t k = 0; k < x.size(); ++k) {
+                y[n + k] += x[k] * hn;
             }
         }
-        return y;
     }
 } // namespace cppdsp
