@@ -13,6 +13,7 @@ set_target_properties(cppdsp PROPERTIES CXX_EXTENSIONS OFF)
 target_sources(cppdsp
     PRIVATE
         src/convolution.cpp
+        src/kernels/convolution_scalar.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS include

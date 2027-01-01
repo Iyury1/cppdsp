@@ -5,4 +5,4 @@ Checks: >
     clang-analyzer-*,
     -bugprone-easily-swappable-parameters
 WarningsAsErrors: '*'
-HeaderFilterRegex: 'include/cppdsp'
+HeaderFilterRegex: '(include/cppdsp|src/kernels)'

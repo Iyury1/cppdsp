@@ -22,5 +22,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-      - run: clang-format --dry-run --Werror include/cppdsp/*.hpp src/*.cpp tests/*.cpp
-      - run: clang-tidy -p build src/*.cpp tests/*.cpp
+      - run: clang-format --dry-run --Werror include/cppdsp/*.hpp src/*.cpp tests/*.cpp src/kernels/*.cpp src/kernels/*.hpp
+      - run: clang-tidy -p build src/*.cpp tests/*.cpp src/kernels/*.cpp
